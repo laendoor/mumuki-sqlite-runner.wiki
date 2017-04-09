@@ -29,8 +29,6 @@ de SQL, procesar las soluciones y brindar una respuesta acorde.
 
 ## Arquitectura
 
-MQL es un componente más de la Plataforma Mumuki.
-
 Cuando un alumno está realizando un ejercicio, eventualmente lo envía para verificar la solución.
 Ese código es recibido por Mumuki Laboratory mediante un Request HTTP. El Laboratory lo procesa y
 lo reenvía al Runner correspondiente, agregando código o datos extras según hayan sido configurados para
