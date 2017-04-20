@@ -15,17 +15,18 @@ Ejemplo de uso:
 
 ```ruby
 class SqliteTestHook < Mumukit::Templates::FileHook
-  ...
+  # ... your code ...
 end
 ```
 
-**Métodos a implementar**
+#### Métodos a implementar
 
-#### `compile_file_content(request)`
+##### `compile_file_content(request)`
 
-Debe retornar un string, el cual será escrito en el archivo a ser ejecutado por el runner. Ejemplo:
+Debe retornar un string, el cual será escrito en el archivo a ser ejecutado por el runner:
 
 ```ruby
+# Example
 def compile_file_content(request)
   <<~SQL
     -- CREATE
@@ -38,17 +39,18 @@ def compile_file_content(request)
 end
 ```
 
-#### `command_line(filename)`
+##### `command_line(filename)`
 
-Debe describir el comando a ser ejecutado por el runner. Ejemplo:
+Debe describir el comando a ser ejecutado por el runner:
 
 ```ruby
+# Example
 def command_line(filename)
   "runsql #{filename}"
 end
 ```
 
-#### `run_file!`
+##### `run_file!`
 
 Debe definir la manera en la que se va a ejecutar el template sobre algún ambiente.
 
@@ -57,7 +59,13 @@ Mumuki provee dos _Mixins_ para establecer la ejecución: `WithIsolatedEnvironme
 En lugar de programar el método se puede agregar alguno de estos ambiente mediante el método de clase
 `isolated(value=true)`.
 
-#### (optional) `tempfile_extension`
+##### (optional) `tempfile_extension`
 
-Establece la extensión del archivo. Si no se implementa, los archivos generados serán archivos sin extensión.
+Establece la extensión del archivo. Si no se implementa, los archivos generados serán archivos sin extensión:
 
+```ruby
+# Example
+def tempfile_extension
+  '.sql'
+end
+```
