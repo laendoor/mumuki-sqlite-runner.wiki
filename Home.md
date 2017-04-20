@@ -48,5 +48,5 @@ de su solución en un formato común.
 
 En la imagen se puede visualizar el comportamiento descripto.
 
-![Arquitectura MQL](https://raw.githubusercontent.com/leandrojdl/mumuki-sqlite-runner/master/doc/imgs/MQL-Arquitectura.png)
+![Arquitectura MQL](https://raw.githubusercontent.com/leandrojdl/mumuki-sqlite-runner/master/docs/imgs/MQL-Arquitectura.png)
 
