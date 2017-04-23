@@ -5,7 +5,7 @@ determinados _Hooks_.
 
 ## Templates
 
-Permiten definir el comportamiento del _request_ recibido mediante _Template Pattern_.
+Permiten definir el comportamiento del _request_ recibido mediante _Template Method Pattern_.
 
 ### File Hook
 
