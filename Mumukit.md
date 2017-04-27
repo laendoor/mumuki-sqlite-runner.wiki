@@ -23,21 +23,24 @@ end
 
 ##### `compile_file_content(request)`
 
-Debe retornar un string, el cual será escrito en el archivo a ser ejecutado por el runner:
-
+El `FileHook` requiere que el `request` recibido sea transformado a un archivo, con lo cual
+es necesario programar este método para que el _hook_ funcione.
+ 
 ```ruby
-# Example
+##
+# Transform exercise request into string to be runner as file
+#
+# request = struct
+#   content: Student code solution
+#   extra  : Teacher code to be runner before student solution
+#   test   : Teacher testing code to validate student solution
+#
+# return string
 def compile_file_content(request)
-  <<~SQL
-    -- CREATE
-    #{request.creation}
-    -- DATA
-    #{request.data}
-    -- QUERY
-    #{request.content}
-  SQL
+  # your code ...
 end
 ```
+ 
 
 ##### `command_line(filename)`
 
