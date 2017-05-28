@@ -3,6 +3,13 @@
 [Mumukit](https://github.com/mumuki/mumukit) es un framework permite construir Mumuki-Runners extendiendo
 determinados _Hooks_.
 
+/mumukit-2.7.0/lib/mumukit/server/test_server.rb
+class Mumukit::Server::TestServer
+def compile_and_run(hook, request)
+    compilation = hook.compile(preprocess request)
+    hook.run!(compilation)
+  end
+
 ## Templates
 
 Permiten definir el comportamiento del _request_ recibido mediante _Template Method Pattern_.
