@@ -50,3 +50,15 @@ En la imagen se puede visualizar el comportamiento descripto.
 
 ![Arquitectura MQL](https://raw.githubusercontent.com/leandrojdl/mumuki-sqlite-runner/master/docs/imgs/MQL-Arquitectura.png)
 
+
+## Performance
+
+Para analizar el tiempo consumido por el runner se midió
+el tiempo promedio de 10 corridas para ejercicios en donde
+se crea una tabla con 10, 100 y 1000 rows.
+
+Los resultados obtenidos fueron:
+
+ * 10 rows: 0.57 segundos
+ * 100 rows: 0.96 segundos
+ * 1000 rows: 4.69 segundos
