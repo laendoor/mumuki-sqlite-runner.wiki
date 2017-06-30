@@ -1,6 +1,6 @@
 # Mumuki Query Learning
 
-**MQL** se integra a la [Plataforma Mumuki](https://mumuki.io/) como un proyecto destinado a la enseñanza online de Bases de Datos relacionales.
+**MQL** busca integrarse a la [Plataforma Mumuki](https://mumuki.io/) como un proyecto destinado a la enseñanza online de Bases de Datos relacionales.
 
 ## Motivación
 
@@ -9,14 +9,23 @@ En el equipo docente de la materia Bases de Datos en la Universidad Nacional de 
 ## Objetivo
 
 El proyecto busca generar una plataforma online de enseñanza de conceptos de Bases de Datos, primariamente
-enfocado a SQL. No es la idea desarrollar una plataforma nueva sino integrarse a _Mumuki_ mediante un motor
-que procese comandos de SQL.
+enfocado a SQL. No es la idea desarrollar una plataforma nueva sino integrarse a _Mumuki_ mediante un _Runner_
+que procese y ejecute sentencias SQLite.
 
-_Mumuki_ es una plataforma de enseñanza de programación desarrollada y mantenida por programadores y docentes argentinos mediante un enfoque que pioriza los conceptos por sobre las tecnologías. _Mumuki_ cuenta con un
-entorno en el cual un docente puede establecer un aula virtual y plantear un temario de aprendizaje en base
-a un conjunto de ejercicios.
+_Mumuki_ es una plataforma de enseñanza de programación desarrollada y mantenida por programadores y docentes argentinos mediante un enfoque que prioriza los conceptos por sobre las tecnologías. Se define a si misma como un proyecto que
+apunta a universalizar el acceso a la educación libre, gratuita y de calidad,
+enfocándose principal pero no excluyentemente en la enseñanza de la programación.
 
-Una de las ventajas que tiene _Mumuki_ es la posibilidad de generar seguimientos
+Una de las ventajas técnicas con las que cuenta Mumuki es que su construcción fue pensada y diseñada de manera de facilitar la incporporación de _Runners_ que trabajen en diferentes tecnologías.
+Un Runner es un proyecto independiente que -luego de integrado a Mumuki- recibe el ejercicio que plantea
+el docente junto a la solución brindada por el alumno. El ejercicio es procesado, ejecutado y testeado, retornando
+el feedback correspondiente al alumno.
+
+Existen Runners que son capaces de correr tecnologías tradicionales como Ruby, Python, Javascript, C++, etc.
+Y también ejecutar proyectos educativos como Gobstones y Wollok.
+En este punto es donde se pretende acoplar este trabajo, permitiendo la incorporación de la enseñanza de SQL.
+
+Otra de las ventajas que tiene _Mumuki_ es la posibilidad de generar seguimientos
 no solo sobre el temario propuesto sino también sobre el avance de cada ejercicio gracias a un sistema de versionado de soluciones. Esto posibilita no solo que el docente visualice las resoluciones de los ejercicios sino también que tanto docente como el propio alumna sea capaz de revisar y evaluar el avance en la construcción de la solución
 de cada ejercicio.
    
@@ -24,8 +33,9 @@ Este enfoque de versionado de la construcción de las soluciones es una herramie
 para lograr un feedback temprano y asincrónico con respecto a los días de cursada presencial.
 Esto permite no sólo evaluar una solución sino también la manera en la que se llegó a una solución (correcta o incorrecta).
 
-Haciendo uso de todas estas facilidades se pretende desarrollar un motor que permita establecer ejercicios
-de SQL, procesar las soluciones y brindar una respuesta acorde.
+Se propone entonces un _Runner SQLite_ para la enseñanza de SQL. Si bien existen muchos motores de SQL y cada
+uno varía en cierto grado la sintaxis permitida, en conjunto con el equipo de Mumuki se decidió
+utilizar el motor de SQLite por ser muy liviano y veloz.
 
 ## Arquitectura
 
@@ -62,3 +72,20 @@ Los resultados obtenidos fueron:
  * 10 rows: 0.57 segundos
  * 100 rows: 0.96 segundos
  * 1000 rows: 4.69 segundos
+
+## Progreso
+
+### Presentación del Proyecto - 01.04.2017
+
+Para la presentación del Proyecto MQL se generó cierto trabajo de base que consistió en organizar
+el trabajo por delante, generando el repositorio, el tablero de Trello con un Backlog y estimaciones iniciales
+y el desarrollo de las [Slides](https://github.com/leandrojdl/mumuki-sqlite-runner/raw/master/docs/presentacion/presentacion.pdf)
+
+### Prueba de concepto - 08.04.2017
+
+ - Preparación de Docker integrado con un motor SQLite
+ - Integración con Travis CI
+ - Integración con CodeClimate
+ - Primer borrador de este documento
+ - Codificación y testing de ejercicio base con sintaxis inválida, detectando el fallo y mostrando la respuesta correcta
+ - Codificación y testingo de ejercicio base correcto, verificando que los resultados retornados sean los deseados
