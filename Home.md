@@ -96,7 +96,7 @@ y el desarrollo de las [Slides](https://github.com/leandrojdl/mumuki-sqlite-runn
  - Estudio y documentación de los Hooks de Mumukit para lograr una mejor comprensión de lo requerido para establecer el código del Runner de SQLite
  - Modificación del código y generación de test para correr una prueba en donde la inserción inicial de los datos de la tabla se carguen mediante el `extra_code` planteado por el docente
 
-### 20.045.2017 | Entrega 2
+### 20.05.2017 | Entrega 2
 
  - Modificación de código en Worker y Runner para permitir que el retorno de los datos del Worker puedan ser correctamente parseados y lograr comparar y verificar que los resultados del ejercicio.
  - Generación de test que verifique los resultados correctos
@@ -105,3 +105,25 @@ y el desarrollo de las [Slides](https://github.com/leandrojdl/mumuki-sqlite-runn
  - Instalación de Mumuki en forma local para probar ejercicios de forma visual
  - Generación de un Capítulo SQL en Mumuki-dev
  - Generación y verificación de funcionamiento de un ejercicio en Mumuki-dev
+
+### 10.06.2017 | Entrega 3
+
+ - Refactorización del script del Worker para permitir mayor y mejor flexibilidad en la ejecución de ejercicio
+ - Refactorización de la estructuración de la comunicación de datos entre el Runner y el Worker; permitiendo que sea el Runner quien organice la información y que el Worker la reciba en formato json bien estructurada.
+ - Refactorización del Runner para que el comportamiento haga uso de diversos Hooks de Mumukit y pueda verificar de forma más segura y correcta los datos retornados por el Worker.
+ - Generación de la clase que permite renderizar los resultados en formato HTML.
+ - Verificación (y ajustes) del funcionamiento en Mumuki-dev con el Checker y el Render funcionando
+ - Carga de un ejercicio más complejo en Mumuki-dev en donde se utilice más de un dataset como resultados de las pruebas
+ - Refactorización de la comparación de datos mediante una clase propia que abstrae el comportamiento.
+
+### 01.07.2017 | Entrega 4
+
+ - Coloreo de sintaxis
+ - Pull Request y correcta integración con Proyecto Mumuki en producción
+ - Medición de tiempos del procesamiento del Worker
+ - Corrección de un error que no permitía el encoding correcto
+ - Corrección de un error que no permitía que un resultado sea vacío
+ - Refactorización de la estructura solicitada al docente al cargar un ejercicio, para poder brindarle mayor flexibilidad en la generación del ejercicio
+ - Refactorización de la estructura solicitada al docente y del código del Worker para permitir que el docente pueda poner como respuesta esperaba la query correcta o bien el set de datos esperado
+ - Refactorización del Runner para permitir generar un diff entre los resultados
+ - Mejoramiento visual en el render HTML que permite ver las diferencias al estilo diff de git
