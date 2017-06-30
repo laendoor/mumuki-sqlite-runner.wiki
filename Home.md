@@ -75,17 +75,33 @@ Los resultados obtenidos fueron:
 
 ## Progreso
 
-### Presentación del Proyecto - 01.04.2017
+### 01.04.2017 | Presentación del Proyecto
 
 Para la presentación del Proyecto MQL se generó cierto trabajo de base que consistió en organizar
 el trabajo por delante, generando el repositorio, el tablero de Trello con un Backlog y estimaciones iniciales
 y el desarrollo de las [Slides](https://github.com/leandrojdl/mumuki-sqlite-runner/raw/master/docs/presentacion/presentacion.pdf)
 
-### Prueba de concepto - 08.04.2017
+### 08.04.2017 | Prueba de concepto
 
  - Preparación de Docker integrado con un motor SQLite
  - Integración con Travis CI
  - Integración con CodeClimate
  - Primer borrador de este documento
  - Codificación y testing de ejercicio base con sintaxis inválida, detectando el fallo y mostrando la respuesta correcta
- - Codificación y testingo de ejercicio base correcto, verificando que los resultados retornados sean los deseados
+ - Codificación y testing de ejercicio base correcto, verificando que los resultados retornados sean los deseados
+
+### 06.05.2017 | Entrega 1
+
+ - Modificación del Worker (Docker) para que el script ejecute la query solución planteada por el alumno y la provista por el docente
+ - Estudio y documentación de los Hooks de Mumukit para lograr una mejor comprensión de lo requerido para establecer el código del Runner de SQLite
+ - Modificación del código y generación de test para correr una prueba en donde la inserción inicial de los datos de la tabla se carguen mediante el `extra_code` planteado por el docente
+
+### 20.045.2017 | Entrega 2
+
+ - Modificación de código en Worker y Runner para permitir que el retorno de los datos del Worker puedan ser correctamente parseados y lograr comparar y verificar que los resultados del ejercicio.
+ - Generación de test que verifique los resultados correctos
+ - Generación de test que verifique el caso de error.
+ - Adaptación del test de integración que simula el envío HTTP tal como sería recepcionado si viniese de Mumuki
+ - Instalación de Mumuki en forma local para probar ejercicios de forma visual
+ - Generación de un Capítulo SQL en Mumuki-dev
+ - Generación y verificación de funcionamiento de un ejercicio en Mumuki-dev
