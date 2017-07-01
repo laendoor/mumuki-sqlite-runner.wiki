@@ -1,41 +1,129 @@
 # Mumuki Query Learning
 
-**MQL** busca integrarse a la [Plataforma Mumuki](https://mumuki.io/) como un proyecto destinado a la enseñanza online de Bases de Datos relacionales.
+> **Trabajo de Inserción Profesional**
+> 
+> Leandro Di Lorenzo
+> 
+> Universidad Nacional de Quilmes
+> 
+> 8 de julio de 2017
 
-## Motivación
+## Introducción
 
-En el equipo docente de la materia Bases de Datos en la Universidad Nacional de Quilmes surgió la necesidad de contar con herramientas que permitan mejorar la enseñanza de determinados conceptos, entre ellos SQL. Entendemos que la mejora en la enseñanza debe surgir desde diferentes aspectos: calidad en la transmisión de conceptos, planteo de problemas inteligentes, voluntad del alumno en ejercitarse y buen feedback con el alumno para comprender los problemas surgidos y los conceptos adquiridos por él. MQL busca mejorar estos dos últimos puntos de una forma no invasiva.
+Desde hace alguno años a esta parte, y gracias a la fuerte penetración de Internet y la computación en la sociedad,
+se vienen generando diversos cambios paradigmáticos en cuanto a la manera de transmitir conocimiento.
+La enseñanza tradicional del docente para con los alumnos hoy se ve complementada (y hasta a veces superada)
+por la gran cantidad de recursos existentes en Internet y las redes sociales.
+Pero no por cantidad se gana en calidad. Ni tampoco hay que pensar que Internet puede reemplazar la calidez humana,
+el compromiso y la claridad del docente. Pero la educación y la formación deberían ser capaces de adaptarse
+a los tiempos actuales y lograr mejores formas de brindar conocimiento a la sociedad a través del medio
+que la sociedad moderna utiliza de forma mayoritaria.
+
+Hay nuevas formas de enseñar. Una de esas formas es el [Proyecto Mumuki](http://www.mumuki.org/), que busca combinar
+muchas de esas ellas para lograr aprovechar lo mejor de cada una.
+
+El presente trabajo tiene como objetivo colaborar con el Proyecto Mumuki aportando nuevas herramientas educativas.
+Se busca incorporar a la [Plataforma Mumuki](https://mumuki.io/) un _Runner_ que permita la generación de guías
+y ejercicios de SQL, una tecnología que no cuenta con demasiadas soluciones en línea.
+
+
+## Plataforma Mumuki
+
+> Mumuki es un proyecto que tiene como objetivo promover la educación
+> de la programación utilizando software y contenido libre.
+
+A diferencia de otros sitios de educación que brindan cursos y tutoriales de programación, Mumuki se presenta
+como una plataforma colaborativa en donde existen guías y ejercicios en distintas temáticas, pero con un fuerte
+eje en el seguimiento de las soluciones y la colaboración entre pares.
+
+La plataforma queda dividida mayormente en cuatro componentes:
+
+ * **Laboratory**: el entorno web en donde los estudiantes resuelven ejercicios y reciben _feedback_.
+ * **Classroom**: herramienta para que el docente puede generar seguimiento de sus alumnos.
+ * **Bibliotheca**: repositorio de guías y ejercicios.
+ * **Runners**: componentes que se encargan de ejecutar y verificar los programas enviados por los alumnos.
+
+Existen hoy en día muchos _Runners_ en Mumuki. Cada uno se encarga de trabajar sobre una tecnología puntual.
+Existe un Runner de Javascript, otro de Ruby, de Gobstones, de C++, de Wollok, de QSIM, de Prolog, de Java.
+Y podríamos seguir.
+
+A cada ejercicio (o guía) se le asocia un Runner, el cual es el encargado de procesar el ejercicio y retornar
+un buen feedback. Para que todos ellos puedan convivir deben respetar ciertas reglas de comportamiento.
+Cada Runner debe utilizar el framework [Mumukit](https://github.com/mumuki/mumukit) y establecer
+los métodos necesarios para que el flujo del proceso de evaluación del ejercicio sea satisfactorio.
+O sea, cada Runner debe cumplir con la guía del buen ciudadano Mumuki.
+
+
+## Motivación MQL
+
+En el equipo docente de la materia Bases de Datos en la Universidad Nacional de Quilmes surgió la necesidad
+de contar con herramientas que permitan mejorar la enseñanza de determinados conceptos, entre ellos SQL.
+
+Entendemos que la mejora en la enseñanza debe surgir desde diferentes aspectos: calidad en la transmisión de conceptos,
+planteo de problemas inteligentes, voluntad del alumno en ejercitarse y buen feedback con el alumno para comprender
+los problemas surgidos y los conceptos adquiridos por él.
+
+Nace entonces la idea de **MQL** (Mumuki Query Learning) cuyo objetivo primario es enseñar SQL.
+Como ya se comentó, Mumuki es una excelente herramienta de enseñanza online, lo cual cubre varios aspectos
+en lo que concierne a la materia:
+
+ - Evita que los alumnos puedan enfocarse en resolver problemas de forma temprana y sin tener que lidiar con
+   la instalación de un motor de bases de datos.
+ - Permite al docente conocer de forma instantánea la situación de cada alumno con respecto a la guía planteada.
+ - Permite tanto al docente como al alumno identificar aquellos problemas que le resultaron más complicados
+
+Otra de las ventajas que tiene Mumuki es la posibilidad de generar seguimientos sobre la guía de ejercicios
+y sobre cada versión enviada por el alumno en cada ejercicio.
+Esto posibilita que el docente (y el alumno) visualicen y revisan el avance en la construcción de la solución
+de cada ejercicio. No solo importa el resultado, sino como se llegó al mismo.
+
+Además, Mumuki se diferencia de otras herramientas en el hecho de que no busca enseñar lenguajes o tecnologías,
+sino que pretende transmitir conceptos. Bajo este criterio se puede observar que en Mumuki no se enseña _Javascript_,
+se utiliza Javascript para enseñar **Programación Funcional**.
+Tampoco se enseña _Ruby_, se lo utiliza para enseñar **Metaprogramación**.
+
+Lo mismo aplica a Bases de Datos: no se busca enseñar enseñar _SQL_, se pretende enseñar al alumno
+a **buscar y relacionar información** utilizando SQL. Y también dejar la puerta abierta para lograr,
+por qué no, la enseñanza de Álgebra Relacional, Modelos Relaciones, Bases de Datos No-Relaciones
+(aquellas orientadas a Documentos, Grafos, Objetos).
+
+No es el alcance de este trabajo cubrir toda esa temática,
+pero si el deseo de que pueda servir como semilla para un campo mucho más vasto.
+
 
 ## Objetivo
 
-El proyecto busca generar una plataforma online de enseñanza de conceptos de Bases de Datos, primariamente
-enfocado a SQL. No es la idea desarrollar una plataforma nueva sino integrarse a _Mumuki_ mediante un _Runner_
-que procese y ejecute sentencias SQLite.
+El presenta trabajo busca incorporar un _Runner SQLite_ a la plataforma Mumuki para permitir
+la enseñanza de SQL.
 
-_Mumuki_ es una plataforma de enseñanza de programación desarrollada y mantenida por programadores y docentes argentinos mediante un enfoque que prioriza los conceptos por sobre las tecnologías. Se define a si misma como un proyecto que
-apunta a universalizar el acceso a la educación libre, gratuita y de calidad,
-enfocándose principal pero no excluyentemente en la enseñanza de la programación.
+Existen muchos motores de Bases de Datos. Algunos de los más reconocidos y robustos de la industria
+son: Oracle, PostgreSQL, SQL Server.
 
-Una de las ventajas técnicas con las que cuenta Mumuki es que su construcción fue pensada y diseñada de manera de facilitar la incporporación de _Runners_ que trabajen en diferentes tecnologías.
-Un Runner es un proyecto independiente que -luego de integrado a Mumuki- recibe el ejercicio que plantea
-el docente junto a la solución brindada por el alumno. El ejercicio es procesado, ejecutado y testeado, retornando
-el feedback correspondiente al alumno.
+Las diferencias entre ellos, en lo que concierne a una primera enseñanza de SQL están dadas
+por algunas cuestiones de sintaxis. Postgres quizás está más cerca del standard SQL y fue
+considerado como primera opción de Runner.
 
-Existen Runners que son capaces de correr tecnologías tradicionales como Ruby, Python, Javascript, C++, etc.
-Y también ejecutar proyectos educativos como Gobstones y Wollok.
-En este punto es donde se pretende acoplar este trabajo, permitiendo la incorporación de la enseñanza de SQL.
+Pero por la naturaleza de la herramienta, cada ejercicio de cada alumno necesita ser ejecutado
+en un ambiente único y limpio. Para ello los Runners de Mumuki deben implementar una virtualización
+mediante Docker para inicializar una base de datos con las tablas que haya explicitado el docente,
+correr la solución del alumno y apagarse. Ante ese escenario todos los grandes motores
+generan un costo demasiado excesivo.
 
-Otra de las ventajas que tiene _Mumuki_ es la posibilidad de generar seguimientos
-no solo sobre el temario propuesto sino también sobre el avance de cada ejercicio gracias a un sistema de versionado de soluciones. Esto posibilita no solo que el docente visualice las resoluciones de los ejercicios sino también que tanto docente como el propio alumna sea capaz de revisar y evaluar el avance en la construcción de la solución
-de cada ejercicio.
-   
-Este enfoque de versionado de la construcción de las soluciones es una herramienta fundamental
-para lograr un feedback temprano y asincrónico con respecto a los días de cursada presencial.
-Esto permite no sólo evaluar una solución sino también la manera en la que se llegó a una solución (correcta o incorrecta).
+SQLite por el contrario es un motor sencillo, utilizado mayormente en etapas de desarrollo, pero
+muy, muy liviano. Quizás no implemente de forma demasiado correcta algunas cuestiones, pero
+la ventaja de performance en una primera etapa de enseñanza de SQL alcanzó para definirmo como el elegido.
 
-Se propone entonces un _Runner SQLite_ para la enseñanza de SQL. Si bien existen muchos motores de SQL y cada
-uno varía en cierto grado la sintaxis permitida, en conjunto con el equipo de Mumuki se decidió
-utilizar el motor de SQLite por ser muy liviano y veloz.
+### Performance
+
+Para analizar el tiempo consumido por el runner se midió
+el tiempo promedio de 10 corridas por ejercicio, donde
+cada ejercicio creaba una tabla con 10, 100 y 1000 rows insertados respectivamente.
+
+Los resultados obtenidos fueron:
+
+ * Ejercicio con 10 rows: 0.57 segundos
+ * Ejercicio con 100 rows: 0.96 segundos
+ * Ejercicio con 1000 rows: 4.69 segundos
 
 ## Arquitectura
 
@@ -60,18 +148,6 @@ En la imagen se puede visualizar el comportamiento descripto.
 
 ![Arquitectura MQL](https://raw.githubusercontent.com/leandrojdl/mumuki-sqlite-runner/master/docs/imgs/MQL-Arquitectura.png)
 
-
-## Performance
-
-Para analizar el tiempo consumido por el runner se midió
-el tiempo promedio de 10 corridas para ejercicios en donde
-se crea una tabla con 10, 100 y 1000 rows.
-
-Los resultados obtenidos fueron:
-
- * 10 rows: 0.57 segundos
- * 100 rows: 0.96 segundos
- * 1000 rows: 4.69 segundos
 
 ## Progreso
 
