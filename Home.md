@@ -7,6 +7,10 @@
 > Universidad Nacional de Quilmes
 > 
 > 8 de julio de 2017
+>
+> [Informe](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/presentacion/InformeTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
+>
+> [Presentación](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/presentacion/PresentacionTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
 
 ## Introducción
 
