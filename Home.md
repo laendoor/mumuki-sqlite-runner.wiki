@@ -8,9 +8,12 @@
 > 
 > 8 de julio de 2017
 >
-> [Informe](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/presentacion/InformeTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
 >
-> [Presentación](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/presentacion/PresentacionTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
+> [Presentación](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/defensa/PresentacionTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
+> 
+> [Informe](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/defensa/InformeTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
+>
+> [Defensa](https://github.com/leandrojdl/mumuki-sqlite-runner/releases/download/defensa/DefensaTIP-DiLorenzo-RunnerSQLiteMumuki.pdf)
 
 ## Introducción
 
